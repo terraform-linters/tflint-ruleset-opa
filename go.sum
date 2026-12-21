@@ -104,8 +104,8 @@ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
 github.com/oklog/run v1.1.0 h1:GEenZ1cK0+q0+wsJew9qUg/DyD8k3JzYsZAi5gYi2mA=
 github.com/oklog/run v1.1.0/go.mod h1:sVPdnTZT1zYwAJeCMu2Th4T21pA3FPOQRfWjQlk7DVU=
-github.com/open-policy-agent/opa v1.23.1 h1:fFtGrwfb4UAc1Mkx4fXDMAz/OLK3be85NHS8o4mNAjg=
-github.com/open-policy-agent/opa v1.23.1/go.mod h1:lADRORxyzBBUzp1zdt0osf2YT8JUlwzYJY5UZrOUOsQ=
+github.com/open-policy-agent/opa v1.23.2 h1:hvCPmbcpWyAt7+Np+UR6gskHx4oVF3D2ldf9ibTPR/w=
+github.com/open-policy-agent/opa v1.23.2/go.mod h1:lADRORxyzBBUzp1zdt0osf2YT8JUlwzYJY5UZrOUOsQ=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/prometheus/client_golang v1.25.0 h1:cDtW1TcFsMi1RJc8khwCKB4VhzwV04aKqbYtNOXuiK0=
 github.com/prometheus/client_golang v1.25.0/go.mod h1:j2X/4/kaQHLPnmyEU8zjmkndo1T317VpCIQEml8LTKk=
