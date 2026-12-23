@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"regexp"
 	"strings"
 
 	"github.com/hashicorp/go-hclog"
@@ -145,7 +146,7 @@ func (e *Engine) RunTest(rule *TestRule, runner tflint.Runner) ([]*funcs.Issue, 
 		SetRuntime(e.runtime).
 		SetModules(e.modules).
 		AddCustomBuiltins(append(TesterFunctions(runner), TesterMockFunctions()...)).
-		Filter(rule.RegoName())
+		Filter(`\.` + regexp.QuoteMeta(rule.RegoName()) + `$`)
 
 	ch, err := testRunner.RunTests(context.Background(), nil)
 	if err != nil {

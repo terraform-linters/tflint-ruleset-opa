@@ -266,6 +266,24 @@ test_deny if {
 			},
 			want: []*funcs.Issue{{Message: "test failed"}},
 		},
+		{
+			name: "other tests containing the same name",
+			policies: map[string]string{
+				"main_test.rego": `
+package tflint
+
+import rego.v1
+
+test_deny if {
+	"foo" == "foo"
+}
+
+test_deny_suffixed if {
+	"foo" == "bar"
+}`,
+			},
+			want: nil,
+		},
 	}
 
 	for _, test := range tests {
