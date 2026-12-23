@@ -67,12 +67,12 @@ func (r *RuleSet) ApplyConfig(body *hclext.BodyContent) error {
 		}
 
 		// Display loaded policies for debugging purposes.
-		logger.Debug(
+		logger.Debug(fmt.Sprintf(
 			"Loaded %d policy modules and %d data documents from %s",
 			len(ret.ParsedModules()),
 			len(ret.Documents),
 			policyDir,
-		)
+		))
 
 		modules = ret.ParsedModules()
 		data = ret.Documents
