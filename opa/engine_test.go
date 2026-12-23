@@ -77,6 +77,28 @@ resource "aws_instance" "main" {
 			want: []*funcs.Issue{{Message: "t2.micro is only allowed", Range: hcl.Range{Filename: "main.tf", Start: hcl.Pos{Line: 3}, End: hcl.Pos{Line: 3}}}},
 		},
 		{
+			name: "check block name",
+			policies: map[string]string{
+				"main.rego": `
+package tflint
+
+import rego.v1
+
+deny_test contains issue if {
+	check := terraform.checks({}, {})[_]
+	check.name == "health_check"
+
+	issue := tflint.issue("health_check is not allowed", check.decl_range)
+}`,
+			},
+			config: map[string]string{
+				"main.tf": `
+check "health_check" {
+}`,
+			},
+			want: []*funcs.Issue{{Message: "health_check is not allowed", Range: hcl.Range{Filename: "main.tf", Start: hcl.Pos{Line: 2}, End: hcl.Pos{Line: 2}}}},
+		},
+		{
 			name: "runtime",
 			policies: map[string]string{
 				"main.rego": `

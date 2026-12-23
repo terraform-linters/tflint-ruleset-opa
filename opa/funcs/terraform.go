@@ -577,7 +577,7 @@ func ImportsFunc(runner tflint.Runner) *Function2 {
 //
 // Returns:
 //
-//	blocks (array[block]) Terraform "check" blocks
+//	blocks (array[named_block]) Terraform "check" blocks
 func ChecksFunc(runner tflint.Runner) *Function2 {
 	return &Function2{
 		Function: Function{
@@ -585,7 +585,7 @@ func ChecksFunc(runner tflint.Runner) *Function2 {
 				Name: "terraform.checks",
 				Decl: types.NewFunction(
 					types.Args(schemaTy, optionsTy),
-					types.NewArray(nil, blockTy),
+					types.NewArray(nil, namedBlockTy),
 				),
 				Memoize:          true,
 				Nondeterministic: true,
