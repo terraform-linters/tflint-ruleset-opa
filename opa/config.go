@@ -33,7 +33,7 @@ func (c *Config) policyDir() (string, error) {
 	}
 
 	if dir := os.Getenv("TFLINT_OPA_POLICY_DIR"); dir != "" {
-		return dir, nil
+		return homedir.Expand(dir)
 	}
 
 	_, err := os.Stat(localPolicyRoot)
