@@ -5,10 +5,16 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/mitchellh/go-homedir"
 )
 
 func TestPolicyDir(t *testing.T) {
 	cwd, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	home, err := homedir.Dir()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -48,6 +54,14 @@ func TestPolicyDir(t *testing.T) {
 				"TFLINT_OPA_POLICY_DIR": "policies",
 			},
 			want: "policies",
+		},
+		{
+			name:   "env (home directory)",
+			config: &Config{},
+			env: map[string]string{
+				"TFLINT_OPA_POLICY_DIR": "~/policies",
+			},
+			want: filepath.Join(home, "policies"),
 		},
 		{
 			name:   "config",
