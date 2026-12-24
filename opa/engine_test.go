@@ -3,11 +3,11 @@ package opa
 import (
 	"fmt"
 	"testing"
+	"testing/fstest"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/hashicorp/hcl/v2"
-	"github.com/liamg/memoryfs"
 	"github.com/open-policy-agent/opa/v1/loader"
 	"github.com/open-policy-agent/opa/v1/version"
 	"github.com/terraform-linters/tflint-ruleset-opa/opa/funcs"
@@ -161,9 +161,9 @@ deny_test if {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			fs := memoryfs.New()
+			fs := fstest.MapFS{}
 			for path, content := range test.policies {
-				fs.WriteFile(path, []byte(content), 0o644)
+				fs[path] = &fstest.MapFile{Data: []byte(content)}
 			}
 
 			ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)
@@ -310,9 +310,9 @@ test_deny_suffixed if {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			fs := memoryfs.New()
+			fs := fstest.MapFS{}
 			for path, content := range test.policies {
-				fs.WriteFile(path, []byte(content), 0o644)
+				fs[path] = &fstest.MapFile{Data: []byte(content)}
 			}
 
 			ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)

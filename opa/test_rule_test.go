@@ -2,8 +2,8 @@ package opa
 
 import (
 	"testing"
+	"testing/fstest"
 
-	"github.com/liamg/memoryfs"
 	"github.com/open-policy-agent/opa/v1/ast"
 	"github.com/open-policy-agent/opa/v1/loader"
 	"github.com/terraform-linters/tflint-plugin-sdk/helper"
@@ -45,7 +45,7 @@ func TestNewTestRule(t *testing.T) {
 }
 
 func TestCheck_test_not_deny_t2_micro(t *testing.T) {
-	fs := memoryfs.New()
+	fs := fstest.MapFS{}
 	test := `
 package tflint
 
@@ -63,7 +63,7 @@ test_not_deny_t2_micro if {
 	issue := issues[_]
 	issue.msg == "t2.micro is only allowed"
 }`
-	fs.WriteFile("main_test.rego", []byte(test), 0o644)
+	fs["main_test.rego"] = &fstest.MapFile{Data: []byte(test)}
 
 	tests := []struct {
 		name   string
@@ -113,7 +113,7 @@ deny_not_t2_micro contains issue if {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			fs.WriteFile("main.rego", []byte(test.policy), 0o644)
+			fs["main.rego"] = &fstest.MapFile{Data: []byte(test.policy)}
 
 			ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)
 			if err != nil {
@@ -140,7 +140,7 @@ deny_not_t2_micro contains issue if {
 }
 
 func TestCheck_test_deny_not_snake_case(t *testing.T) {
-	fs := memoryfs.New()
+	fs := fstest.MapFS{}
 	test := `
 package tflint
 
@@ -159,7 +159,7 @@ test_deny_not_snake_case if {
 	issue.msg == "main-v2 is not snake case"
 	issue.range.start.line == 2
 }`
-	fs.WriteFile("main_test.rego", []byte(test), 0o644)
+	fs["main_test.rego"] = &fstest.MapFile{Data: []byte(test)}
 
 	tests := []struct {
 		name   string
@@ -205,7 +205,7 @@ deny_not_snake_case contains issue if {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			fs.WriteFile("main.rego", []byte(test.policy), 0o644)
+			fs["main.rego"] = &fstest.MapFile{Data: []byte(test.policy)}
 
 			ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)
 			if err != nil {
