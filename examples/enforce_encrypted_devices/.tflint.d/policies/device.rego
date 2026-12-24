@@ -57,7 +57,7 @@ deny_unencrypted_ebs_block_device contains issue if {
 	issue := tflint.issue("EBS block device must be encrypted", ebs_block_devices[i].decl_range)
 }
 
-# Rules for invaid value and null
+# Rules for invalid value and null
 deny_unencrypted_ebs_block_device contains issue if {
 	ebs_block_devices[i].config.encrypted.value != true
 
