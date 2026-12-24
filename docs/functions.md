@@ -704,7 +704,7 @@ Returns Terraform check blocks.
 
 Returns:
 
-- `blocks` (array[object<config: body, decl_range: range>]): Terraform "check" blocks.
+- `blocks` (array[object<name: string, config: body, decl_range: range>]): Terraform "check" blocks.
 
 The `schema` and `options` are equivalent to the arguments of the `terraform.resources` function.
 
@@ -730,6 +730,7 @@ terraform.checks({"assert": {"condition": "bool"}}, {})
 ```json
 [
   {
+    "name": "health_check",
     "config": {
       "assert": [
         {
