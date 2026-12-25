@@ -2,9 +2,9 @@ package opa
 
 import (
 	"testing"
+	"testing/fstest"
 
 	"github.com/hashicorp/hcl/v2"
-	"github.com/liamg/memoryfs"
 	"github.com/open-policy-agent/opa/v1/ast"
 	"github.com/open-policy-agent/opa/v1/ast/location"
 	"github.com/open-policy-agent/opa/v1/loader"
@@ -95,7 +95,7 @@ func TestRuleLink(t *testing.T) {
 }
 
 func TestCheck_deny_instance_type(t *testing.T) {
-	fs := memoryfs.New()
+	fs := fstest.MapFS{}
 	policy := `
 package tflint
 
@@ -109,7 +109,7 @@ deny_instance_type contains issue if {
 
 	issue := tflint.issue("t2.micro is only allowed", instance_type.range)
 }`
-	fs.WriteFile("main.rego", []byte(policy), 0o644)
+	fs["main.rego"] = &fstest.MapFile{Data: []byte(policy)}
 
 	ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)
 	if err != nil {
@@ -168,7 +168,7 @@ resource "aws_instance" "main" {
 }
 
 func TestCheck_deny_non_snake_case(t *testing.T) {
-	fs := memoryfs.New()
+	fs := fstest.MapFS{}
 	policy := `
 package tflint
 
@@ -180,7 +180,7 @@ deny_not_snake_case contains issue if {
 
 	issue := tflint.issue(sprintf("%s is not snake case", [resources[i].name]), resources[i].decl_range)
 }`
-	fs.WriteFile("main.rego", []byte(policy), 0o644)
+	fs["main.rego"] = &fstest.MapFile{Data: []byte(policy)}
 
 	ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)
 	if err != nil {
@@ -239,7 +239,7 @@ resource "aws_instance" "foo_bar" {
 }
 
 func TestCheck_warn_standard_volume(t *testing.T) {
-	fs := memoryfs.New()
+	fs := fstest.MapFS{}
 	policy := `
 package tflint
 
@@ -252,7 +252,7 @@ warn_standard_volume contains issue if {
 
 	issue := tflint.issue("standard is not allowed", volume_type.range)
 }`
-	fs.WriteFile("main.rego", []byte(policy), 0o644)
+	fs["main.rego"] = &fstest.MapFile{Data: []byte(policy)}
 
 	ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)
 	if err != nil {
@@ -315,7 +315,7 @@ resource "aws_instance" "main" {
 }
 
 func TestCheck_deny_large_volume(t *testing.T) {
-	fs := memoryfs.New()
+	fs := fstest.MapFS{}
 	policy := `
 package tflint
 
@@ -328,7 +328,7 @@ deny_large_volume contains issue if {
 
 	issue := tflint.issue("Allowed volume size under 30 GB", volume_size.range)
 }`
-	fs.WriteFile("main.rego", []byte(policy), 0o644)
+	fs["main.rego"] = &fstest.MapFile{Data: []byte(policy)}
 
 	ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)
 	if err != nil {
@@ -417,7 +417,7 @@ resource "aws_instance" "main" {
 }
 
 func TestCheck_deny_untagged_instance(t *testing.T) {
-	fs := memoryfs.New()
+	fs := fstest.MapFS{}
 	policy := `
 package tflint
 
@@ -438,7 +438,7 @@ deny_untagged_instance contains issue if {
 
 	issue := tflint.issue("instance should be tagged with Environment", resource.decl_range)
 }`
-	fs.WriteFile("main.rego", []byte(policy), 0o644)
+	fs["main.rego"] = &fstest.MapFile{Data: []byte(policy)}
 
 	ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)
 	if err != nil {
@@ -514,7 +514,7 @@ resource "aws_instance" "main" {
 }
 
 func TestCheck_deny_resource(t *testing.T) {
-	fs := memoryfs.New()
+	fs := fstest.MapFS{}
 	policy := `
 package tflint
 
@@ -526,7 +526,7 @@ deny_resource contains issue if {
 
 	issue := tflint.issue("resource is not allowed", resources[0].decl_range)
 }`
-	fs.WriteFile("main.rego", []byte(policy), 0o644)
+	fs["main.rego"] = &fstest.MapFile{Data: []byte(policy)}
 
 	ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)
 	if err != nil {
@@ -585,7 +585,7 @@ module "secure_instance" {
 }
 
 func TestCheck_deny_no_resource(t *testing.T) {
-	fs := memoryfs.New()
+	fs := fstest.MapFS{}
 	policy := `
 package tflint
 
@@ -597,7 +597,7 @@ deny_no_resource contains issue if {
 
 	issue := tflint.issue("resource must be defined", terraform.module_range())
 }`
-	fs.WriteFile("main.rego", []byte(policy), 0o644)
+	fs["main.rego"] = &fstest.MapFile{Data: []byte(policy)}
 
 	ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)
 	if err != nil {
@@ -652,7 +652,7 @@ resource "aws_instance" "main" {
 }
 
 func TestCheck_deny_dynamic_block(t *testing.T) {
-	fs := memoryfs.New()
+	fs := fstest.MapFS{}
 	policy := `
 package tflint
 
@@ -664,7 +664,7 @@ deny_dynamic_block contains issue if {
   
 	issue := tflint.issue("dynamic block is not allowed", dynamic.decl_range)
 }`
-	fs.WriteFile("main.rego", []byte(policy), 0o644)
+	fs["main.rego"] = &fstest.MapFile{Data: []byte(policy)}
 
 	ret, err := loader.NewFileLoader().WithFS(fs).Filtered([]string{"."}, nil)
 	if err != nil {
