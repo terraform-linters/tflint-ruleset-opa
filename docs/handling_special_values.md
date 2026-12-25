@@ -106,7 +106,7 @@ $ tflint
 Error: Dynamic value is not allowed in bucket name (opa_deny_invalid_s3_bucket_name)
 
   on main.tf line 7:
-   4:   bucket = var.bucket_name # => unknown value
+   7:   bucket = var.bucket_name # => unknown value
 
 Reference: .tflint.d/policies/main.rego:10
 
@@ -176,7 +176,7 @@ Reference: .tflint.d/policies/main.rego:5
 
 ```
 
-Note that you should set `{"expaned_mode": "none"}` when retrieving meta-arguments. If you don't set it, you can't retrieve a bucket, so you can't reference unknown meta-arguments.
+Note that you should set `{"expand_mode": "none"}` when retrieving meta-arguments. If you don't set it, you can't retrieve a bucket, so you can't reference unknown meta-arguments.
 
 ### Unknown values in dynamic blocks
 

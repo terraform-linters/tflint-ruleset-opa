@@ -150,7 +150,7 @@ terraform.resources("aws_instance", {"dynamic": {"__labels": ["type"]}}, {"expan
 ]
 ```
 
-Expan mode: none
+Expand mode: none
 
 ```rego
 terraform.resources("aws_instance", {"dynamic": {"__labels": ["type"]}}, {"expand_mode": "none"})
@@ -163,13 +163,13 @@ terraform.resources("aws_instance", {"dynamic": {"__labels": ["type"]}}, {"expan
     "name": "count",
     "config": {},
     "decl_range": {...}
-  }
+  },
   {
     "type": "aws_instance",
     "name": "for_each",
     "config": {},
     "decl_range": {...}
-  }
+  },
   {
     "type": "aws_instance",
     "name": "dynamic",
@@ -452,7 +452,7 @@ terraform.required_providers({})
           "sensitive": false,
           "ephemeral": false,
           "range": {...}
-        },
+        }
       }
     },
     "decl_range": {...}
@@ -838,7 +838,7 @@ terraform.ephemeral_resources("random_password", {"length": "number"}, {})
     "type": "random_password",
     "name": "db_password",
     "config": {
-      "owners": {
+      "length": {
         "value": 16,
         "unknown": false,
         "sensitive": false,
@@ -886,13 +886,15 @@ terraform.actions("aws_lambda_invoke", {"config": {"function_name": "string"}}, 
 ```json
 [
   {
+    "type": "aws_lambda_invoke",
+    "name": "example",
     "config": {
       "config": [
         {
           "config": {
             "function_name": {
               "value": "123456789012:function:my-function:1",
-              "unknown": true,
+              "unknown": false,
               "sensitive": false,
               "ephemeral": false,
               "range": {...}
@@ -1003,9 +1005,13 @@ module "tunnel" {
 }
 ```
 
+The attribute is passed through a function because a top-level attribute in `config` may be an expression or nested blocks, so OPA's type checker rejects passing it to `hcl.expr_map` directly.
+
 ```rego
-calls := terraform.module_calls({"providers": "expr"})
-hcl.expr_map(calls[i].config.providers)
+providers_map(call) := hcl.expr_map(call.config.providers)
+
+calls := terraform.module_calls({"providers": "expr"}, {})
+providers_map(calls[i])
 ```
 
 ```json
@@ -1062,9 +1068,13 @@ resource "aws_instance" "main" {
 }
 ```
 
+The attribute is passed through a function because a top-level attribute in `config` may be an expression or nested blocks, so OPA's type checker rejects passing it to `hcl.expr_call` directly.
+
 ```rego
-instances := terraform.resources("aws_instance", {"ami": "expr"})
-hcl.expr_call(instances[i].config.ami)
+ami_call(instance) := hcl.expr_call(instance.config.ami)
+
+instances := terraform.resources("aws_instance", {"ami": "expr"}, {})
+ami_call(instances[i])
 ```
 
 ```json
@@ -1092,6 +1102,9 @@ issue := tflint.issue(msg, range)
 ```
 
 Returns issue object.
+
+- `msg` (string): message of the issue.
+- `range` (range): source range of the issue.
 
 Returns:
 

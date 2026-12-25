@@ -84,7 +84,7 @@ NOTE: This policy cannot be enforced in all cases. See [Handling unknown/null/un
 
 There are two options for providing custom rules: the OPA ruleset and a custom ruleset. Which is better?
 
-If you want to enforce a small number of rules for a small team, or if your don't have a dedicated team to maintain your plugin, starting with the OPA ruleset is probably a good option.
+If you want to enforce a small number of rules for a small team, or if you don't have a dedicated team to maintain your plugin, starting with the OPA ruleset is probably a good option.
 
 On the other hand, building and maintaining a custom ruleset plugin is better when enforcing many complex rules or distributing to large teams.
 
